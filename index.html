@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Sinh viên</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Hệ thống Quản lý Sinh viên</h2>
+        
+        <!-- Khu vực thông báo -->
+        <div id="notification" class="hidden"></div>
+
+        <!-- Khu vực Thống kê & Hành động -->
+        <div class="top-bar">
+            <div class="stats">
+                <p>Tổng số sinh viên: <strong id="totalStudents">0</strong></p>
+                <p>Điểm trung bình lớp: <strong id="averageScore">0.0</strong></p>
+            </div>
+            <button id="btnOpenAddForm" class="btn btn-primary">Thêm Sinh viên</button>
+        </div>
+
+        <!-- Bảng hiển thị dữ liệu -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã SV</th>
+                    <th>Họ và Tên</th>
+                    <th>Ngày Sinh</th>
+                    <th>Lớp Học</th>
+                    <th>Điểm TB</th>
+                    <th>Email</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="studentTableBody">
+                <!-- Dữ liệu render từ JS sẽ nằm ở đây -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Popup Form (Modal) -->
+    <div id="studentModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modalTitle">Thêm Sinh viên mới</h3>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="studentId">Mã sinh viên (*)</label>
+                    <input type="text" id="studentId" required>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Họ và tên (*)</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Ngày sinh</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="className">Lớp học</label>
+                    <input type="text" id="className" required>
+                </div>
+                <div class="form-group">
+                    <label for="gpa">Điểm trung bình</label>
+                    <input type="number" id="gpa" step="0.1" min="0" max="10" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="btnSave" class="btn btn-success">Lưu</button>
+                    <button type="button" id="btnCancel" class="btn btn-danger">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
